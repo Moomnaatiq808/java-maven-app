@@ -10,15 +10,15 @@ def buildJar() {
 
 def buildImage() {
     echo "building the docker image..."
-    sh 'docker build -t moomnaatiq808/java-maven-app:2.0 .'
-    sh 'docker tag moomnaatiq808/java-maven-app:2.0 192.168.195.129:8007/java-maven-app:2.0'
+    sh 'docker build -t moomnaatiq8088/java-maven-app:2.0 .'
+    sh 'docker tag moomnaatiq8088/java-maven-app:2.0 192.168.195.129:8007/java-maven-app:2.0'
 }
 
 def deployApp() {
     echo 'deploying the application...'
     withCredentials([usernamePassword(credentialsId: 'docker-hub-repo', passwordVariable: 'PASS', usernameVariable: 'USER')]) {
         sh 'echo "$PASS" | docker login -u "$USER" --password-stdin'
-        sh 'docker push moomnaatiq808/java-maven-app:2.0'
+        sh 'docker push moomnaatiq8088/java-maven-app:2.0'
     }
 
     withCredentials([usernamePassword(credentialsId: 'nexus-docker-repo', passwordVariable: 'PASS', usernameVariable: 'USER')]) {
